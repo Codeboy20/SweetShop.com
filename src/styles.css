@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-cream: #fff7e5;
+  --color-panel: rgba(255, 250, 238, 0.88);
+  --color-blush: #fff0df;
+  --color-saffron: #f4b443;
+  --color-saffron-deep: #d28d1e;
+  --color-maroon: #8d2b2b;
+  --color-ink: #4c2f1f;
+  --color-muted: #765648;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(244, 180, 67, 0.15), transparent 28%),
+    radial-gradient(circle at right, rgba(141, 43, 43, 0.08), transparent 18%),
+    var(--color-cream);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(244, 180, 67, 0.28);
+}
+
+.fancy-title {
+  letter-spacing: -0.04em;
+}
+
+.festive-pill {
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--color-saffron-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 0.85rem 1.2rem;
+  text-transform: uppercase;
+}
+
+.soft-panel {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 36px;
+  background: var(--color-panel);
+  box-shadow: 0 18px 44px rgba(109, 45, 30, 0.08);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.soft-panel:hover {
+  box-shadow: 0 22px 50px rgba(109, 45, 30, 0.12);
+  transform: translateY(-4px);
+}
+
+.image-blob {
+  overflow: hidden;
+  border-radius: 37% 63% 58% 42% / 38% 44% 56% 62%;
+  background: rgba(244, 180, 67, 0.08);
+  box-shadow: 0 28px 60px rgba(109, 45, 30, 0.16);
+}
+
+.image-blob img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.image-frame {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 40px;
+  background: rgba(255, 250, 238, 0.9);
+  box-shadow: 0 24px 56px rgba(109, 45, 30, 0.12);
+}
+
+.image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.image-plain img {
+  display: block;
+  width: 100%;
+}
+
+.decorative-media {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+
+.decorative-media::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 12% 4% 6% 6%;
+  background:
+    radial-gradient(circle at 24% 28%, rgba(255, 183, 77, 0.22), transparent 34%),
+    radial-gradient(circle at 72% 70%, rgba(141, 43, 43, 0.12), transparent 40%);
+  filter: blur(24px);
+  opacity: 0.74;
+  pointer-events: none;
+}
+
+.decorative-media__inner {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: rgba(255, 250, 238, 0.04);
+  box-shadow: 0 22px 52px rgba(109, 45, 30, 0.14);
+}
+
+.decorative-media__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 450ms ease;
+}
+
+.decorative-media__image--cover {
+  object-fit: cover;
+}
+
+.decorative-media__image--contain {
+  object-fit: contain;
+}
+
+.decorative-media--hero,
+.decorative-media--feature {
+  max-width: min(100%, 28rem);
+  margin-inline: auto;
+}
+
+.decorative-media--natural .decorative-media__inner {
+  aspect-ratio: auto;
+  background: transparent;
+  box-shadow: 0 24px 56px rgba(109, 45, 30, 0.16);
+}
+
+.decorative-media--natural .decorative-media__image {
+  height: auto;
+  max-height: min(72vh, 40rem);
+}
+
+.decorative-media--card .decorative-media__inner {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.decorative-media--card .decorative-media__image {
+  height: 100%;
+}
+
+.group:hover .decorative-media__image,
+.soft-panel:hover .decorative-media__image {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.decorative-media--hero .decorative-media__inner,
+.decorative-media--feature .decorative-media__inner {
+  animation: hero-float 8s ease-in-out infinite;
+}
+
+.decorative-media--petal .decorative-media__inner {
+  border-radius: 34px 94px 42px 116px / 40px 108px 44px 122px;
+}
+
+.decorative-media--wave .decorative-media__inner {
+  border-radius: 30px 82px 36px 96px / 38px 110px 34px 88px;
+}
+
+.decorative-media--tilt .decorative-media__inner {
+  border-radius: 48px 34px 92px 38px / 44px 38px 104px 34px;
+}
+
+.decorative-media--leaf .decorative-media__inner {
+  border-radius: 96px 34px 104px 38px / 128px 34px 118px 40px;
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(-1deg);
+  }
+}
+
+.continuous-slider {
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+.continuous-slider-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: sweet-marquee 30s linear infinite;
+}
+
+.continuous-slider:hover .continuous-slider-track {
+  animation-play-state: paused;
+}
+
+@keyframes sweet-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 0.625rem));
+  }
+}
+
+.nav-link {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.35rem 0;
+  position: relative;
+  transition: all 220ms ease;
+}
+
+.nav-link::after {
+  background: var(--color-saffron);
+  border-radius: 999px;
+  bottom: -0.45rem;
+  content: '';
+  height: 3px;
+  left: 0;
+  position: absolute;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+  width: 100%;
+}
+
+.nav-link:hover,
+.nav-link-active {
+  color: var(--color-maroon);
+}
+
+.nav-link:hover::after,
+.nav-link-active::after {
+  transform: scaleX(1);
+}
+
+.cta-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 0.92rem 1.35rem;
+  transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease;
+}
+
+.cta-button {
+  background: linear-gradient(135deg, #f4b443, #ebb52d);
+  box-shadow: 0 18px 34px rgba(244, 180, 67, 0.36);
+  color: var(--color-maroon);
+}
+
+.nav-order-button {
+  box-shadow: 0 12px 24px rgba(244, 180, 67, 0.25);
+  padding: 0.8rem 1.25rem;
+}
+
+.cta-button:hover,
+.secondary-button:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.secondary-button {
+  border: 1px solid rgba(141, 43, 43, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-maroon);
+}
+
+.sweet-scroll {
+  scrollbar-width: none;
+}
+
+.sweet-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.form-field {
+  width: 100%;
+  border: 1px solid rgba(141, 43, 43, 0.1);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--color-ink);
+  outline: none;
+  padding: 1rem 1.1rem;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.form-field:focus {
+  border-color: rgba(244, 180, 67, 0.7);
+  box-shadow: 0 0 0 4px rgba(244, 180, 67, 0.12);
+}
+
+.map-placeholder {
+  background:
+    linear-gradient(rgba(255, 247, 229, 0.2), rgba(255, 247, 229, 0.08)),
+    url('/images/vadodara-market-street.jpg') center/cover;
+}
+
+@media (max-width: 767px) {
+  .continuous-slider {
+    mask-image: none;
+  }
+
+  .continuous-slider-track {
+    animation-duration: 22s;
+  }
+
+  .festive-pill {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    padding: 0.75rem 1rem;
+  }
+
+  .soft-panel {
+    border-radius: 28px;
+  }
+
+  .decorative-media--hero,
+  .decorative-media--feature {
+    max-width: min(100%, 24rem);
+  }
+
+  .decorative-media--hero .decorative-media__image,
+  .decorative-media--feature .decorative-media__image {
+    max-height: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .decorative-media--hero,
+  .decorative-media--feature {
+    max-width: none;
+  }
+}
